@@ -40,16 +40,16 @@ export function renderTasks(tasks, filter) {
 
   emptyState.hidden = visibleTasks.length > 0;
   if (tasks.length > 0 && visibleTasks.length === 0) {
-    emptyState.querySelector('.empty-title').textContent = filter === 'active' ? 'Все задачи выполнены!' : 'Пока ничего нет';
-    emptyState.querySelector('.empty-copy').textContent = filter === 'active' ? 'Можно выдохнуть — вы всё успели.' : 'Здесь появятся выполненные задачи.';
+    emptyState.querySelector('.empty-title').textContent = filter === 'active' ? 'Активных задач нет' : 'Выполненных задач нет';
+    emptyState.querySelector('.empty-copy').textContent = filter === 'active' ? 'Все задачи завершены.' : 'Здесь появятся выполненные задачи.';
   } else {
-    emptyState.querySelector('.empty-title').textContent = 'Здесь пока тихо';
-    emptyState.querySelector('.empty-copy').textContent = 'Добавьте первую задачу — и пусть день начнётся.';
+    emptyState.querySelector('.empty-title').textContent = 'Нет задач';
+    emptyState.querySelector('.empty-copy').textContent = 'Создайте задачу, чтобы начать работу.';
   }
 
   const remaining = tasks.filter((task) => !task.completed).length;
   document.querySelector('#remaining-count').textContent = remaining;
-  document.querySelector('#count-label').textContent = remaining === 1 ? 'задача на сегодня' : remaining > 1 && remaining < 5 ? 'задачи на сегодня' : 'задач на сегодня';
+  document.querySelector('#count-label').textContent = remaining === 1 ? 'активная задача' : remaining > 1 && remaining < 5 ? 'активные задачи' : 'активных задач';
   document.querySelector('#clear-completed').hidden = !tasks.some((task) => task.completed);
 }
 

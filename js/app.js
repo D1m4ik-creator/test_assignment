@@ -12,6 +12,7 @@ function update() {
 }
 
 form.addEventListener('submit', (event) => {
+  event.preventEvent && event.preventEvent();
   event.preventDefault();
   const text = input.value.trim();
   if (!text) {
@@ -31,15 +32,19 @@ form.addEventListener('submit', (event) => {
   input.focus();
 });
 
+document.querySelector('#create-task-button').addEventListener('click', () => input.focus());
+
 document.querySelector('#task-list').addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-action]');
-  if (!button) return;
-  const item = button.closest('.task-item');
+  const action = event.target.closest('button[data-action], .task-item');
+  if (!action) return;
+
+  const item = action.closest('.task-item');
   const task = tasks.find((entry) => entry.id === item?.dataset.id);
   if (!task) return;
 
-  if (button.dataset.action === 'toggle') task.completed = !task.completed;
-  if (button.dataset.action === 'delete') tasks = tasks.filter((entry) => entry.id !== task.id);
+  if (action.dataset.action === 'toggle') task.completed = !task.completed;
+  else if (action.dataset.action === 'delete') tasks = tasks.filter((entry) => entry.id !== task.id);
+  else if (action.classList.contains('task-item')) task.completed = !task.completed;
   update();
 });
 
