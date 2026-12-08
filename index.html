@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="description" content="Простой и уютный список задач. Планируйте день и отмечайте выполненное." />
+    <title>План на день — список задач</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="План на день — на главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m7 12.5 3.2 3.2L17.5 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 1 1-2.34-5.66" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>тихий <strong>план</strong></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Ваш план сохраняется автоматически</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> МАЛЕНЬКИЕ ШАГИ — БОЛЬШИЕ ДЕЛА</p>
+        <h1 id="page-title">Всё важное —<br /><span>в одном месте.</span></h1>
+        <p class="intro-copy">Освободите голову. Запишите, что хочется успеть сегодня.</p>
+      </section>
+
+      <section class="todo-card" aria-label="Список задач">
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">Новая задача</label>
+          <span class="input-plus" aria-hidden="true">+</span>
+          <input id="task-input" name="task" type="text" placeholder="Например, купить любимый кофе…" maxlength="180" autocomplete="off" required />
+          <button class="add-button" type="submit"><span>Добавить</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="task-count" aria-live="polite"><span class="count-number" id="remaining-count">0</span> <span id="count-label">задач на сегодня</span></div>
+          <div class="filters" role="group" aria-label="Фильтр задач">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Активные</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Готово</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-label="Ваши задачи"></ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true"><span class="sun">✳</span><span class="empty-check">✓</span></div>
+          <p class="empty-title">Здесь пока тихо</p>
+          <p class="empty-copy">Добавьте первую задачу — и пусть день начнётся.</p>
+        </div>
+
+        <footer class="card-footer">
+          <span><span class="keyboard-hint">↵</span> чтобы добавить задачу</span>
+          <button class="clear-button" id="clear-completed" type="button" hidden>Удалить выполненные</button>
+        </footer>
+      </section>
+
+      <footer class="page-footer"><span>Не всё сразу. Просто следующий шаг.</span><span class="footer-heart" aria-label="С заботой">♥</span></footer>
+    </main>
+  </body>
+</html>
