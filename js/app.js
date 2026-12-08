@@ -1,5 +1,5 @@
 import { loadTasks, saveTasks } from './storage.js';
-import { renderTasks, setActiveFilter } from './ui.js';
+import { renderBoard, renderReports, renderTasks, setActiveFilter, setActiveView } from './ui.js';
 
 let tasks = loadTasks();
 let currentFilter = 'all';
@@ -8,11 +8,12 @@ const input = document.querySelector('#task-input');
 
 function update() {
   renderTasks(tasks, currentFilter);
+  renderBoard(tasks);
+  renderReports(tasks);
   saveTasks(tasks);
 }
 
 form.addEventListener('submit', (event) => {
-  event.preventEvent && event.preventEvent();
   event.preventDefault();
   const text = input.value.trim();
   if (!text) {
@@ -32,13 +33,16 @@ form.addEventListener('submit', (event) => {
   input.focus();
 });
 
-document.querySelector('#create-task-button').addEventListener('click', () => input.focus());
+document.querySelector('#create-task-button').addEventListener('click', () => {
+  setActiveView('list');
+  input.focus();
+});
 
-document.querySelector('#task-list').addEventListener('click', (event) => {
+document.querySelector('#task-views').addEventListener('click', (event) => {
   const action = event.target.closest('button[data-action], .task-item');
   if (!action) return;
 
-  const item = action.closest('.task-item');
+  const item = action.closest('.task-item, .kanban-card');
   const task = tasks.find((entry) => entry.id === item?.dataset.id);
   if (!task) return;
 
@@ -61,4 +65,31 @@ document.querySelector('#clear-completed').addEventListener('click', () => {
   update();
 });
 
+document.querySelector('.tabs').addEventListener('click', (event) => {
+  const tab = event.target.closest('.tab[data-view]');
+  if (!tab) return;
+  setActiveView(tab.dataset.view);
+});
+
+document.querySelectorAll('[data-open-view="list"]').forEach((button) => {
+  button.addEventListener('click', () => {
+    setActiveView('list');
+    input.focus();
+  });
+});
+
+document.querySelector('#top-search').addEventListener('click', () => {
+  setActiveView('list');
+  input.focus();
+});
+document.querySelector('#sidebar-search').addEventListener('click', () => {
+  setActiveView('list');
+  input.focus();
+});
+document.querySelector('#help-button').addEventListener('click', () => {
+  window.alert('Добавляйте задачи во вкладке «Список», меняйте их статус на доске и отслеживайте прогресс в отчётах. Все данные сохраняются в этом браузере.');
+});
+
 renderTasks(tasks, currentFilter);
+renderBoard(tasks);
+renderReports(tasks);
